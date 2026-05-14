@@ -1,0 +1,54 @@
+start: query
+%import common.WS 
+%import common.CNAME 
+%import common.SIGNED_NUMBER 
+%import common.INT 
+%import common.FLOAT 
+%import common.NUMBER 
+%import common.CPP_COMMENT 
+%import common.LCASE_LETTER 
+%ignore WS 
+%ignore CPP_COMMENT 
+?string: CNAME
+?l_case: LCASE_LETTER
+?number: NUMBER
+
+//  ----- Defined grammar below
+type: string
+instance: string
+verb: string
+noun: string
+positive_number: number
+of_relation: noun "of" type
+of_relation_instance: of_relation optional_the instance
+and_connector: and | and that
+or_connector: or | or that
+optional_the: the | 
+be: is | are
+do: do | does
+query: yes_no "]" | wh "]"
+yes_no: is_are | do_does
+wh: what | which
+is_are: be type instance verb
+do_does: do type instance or_relation
+what_type: "What" be type instance "that" or_relation
+what_of_relation: "What" be of_relation "that" or_relation
+what_of_relation_instance: "What" be of_relation_instance "that" or_relation
+what: what_type | what_of_relation | what_of_relation_instance
+which: "Which" type or_relation
+or_relation: and_relation
+           | or_relation or_connector or_relation -> or_relation_concat
+and_relation: predicate_relation
+            | and_relation and_connector and_relation -> and_relation_concat
+predicate_relation: active_relation | passive_relation | active_quantified_relation | passive_quantified_relation
+active_relation_existence: verb optional_the type instance
+active_unary_relation: be verb
+active_of_relation_instance: be verb optional_the of_relation_instance
+active_relation: active_relation_existence | active_unary_relation | active_of_relation_instance
+passive_relation_existence: be verb "by" optional_the type instance
+passive_of_relation_instance: be verb "by" optional_the of_relation_instance
+passive_relation: passive_relation_existence | passive_of_relation_instance
+!active_quantified_relation_operator: "at_least" | "at_most" | "more_than" | "less_than" | "exactly"
+active_quantified_relation: verb active_quantified_relation_operator positive_number type
+!passive_quantified_relation_operator: "at_least" | "at_most" | "more_than" | "less_than" | "exactly"
+passive_quantified_relation: be verb "by" passive_quantified_relation_operator positive_number type

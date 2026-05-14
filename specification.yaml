@@ -1,0 +1,151 @@
+start:
+  syntax: query
+  target: [asp]
+
+# Valori da estrarre
+type:
+  syntax:
+    - string
+  
+instance:
+  syntax:
+    - string
+
+verb:
+  syntax:
+    - string
+
+noun:
+  syntax:
+    - string
+
+positive_number:
+  syntax:
+    - number
+
+of_relation:
+  syntax:
+    - noun "of" type
+
+of_relation_instance:
+  syntax:
+    - of_relation optional_the instance
+
+# Terminali utili
+and_connector:
+  syntax:
+    - "and"
+    - "and that"
+
+or_connector:
+  syntax:
+    - "or"
+    - "or that"
+
+optional_the:
+  syntax:
+    - "the"
+    - ""
+
+be:
+  syntax:
+    - "is"
+    - "are"
+
+do:
+  syntax:
+    - "do"
+    - "does"
+
+# Struttura query
+query:
+  syntax:
+    - yes_no "?"
+    - wh "?"
+
+yes_no:
+  syntax:
+    - is_are
+    - do_does
+
+wh:
+  syntax:
+    - what
+    - which
+
+is_are:
+  syntax:
+    - be type instance verb
+
+do_does:
+  syntax:
+    - do type instance or_relation
+  
+what:
+  - name: what_type
+    syntax: >
+      "What" be type instance "that" or_relation
+  - name: what_of_relation
+    syntax: >
+      "What" be of_relation "that" or_relation
+  - name: what_of_relation_instance
+    syntax: >
+      "What" be of_relation_instance "that" or_relation
+
+which:
+  syntax: >
+    "Which" type or_relation
+
+or_relation:
+  syntax: and_relation
+  concat: or_connector
+
+and_relation:
+  syntax: predicate_relation
+  concat: and_connector
+
+predicate_relation:
+  syntax:
+    - active_relation
+    - passive_relation
+    - active_quantified_relation
+    - passive_quantified_relation
+
+active_relation:
+  - name: active_relation_existence
+    syntax: >
+      verb optional_the type instance
+  - name: active_unary_relation
+    syntax: >
+      be verb
+  - name: active_of_relation_instance
+    syntax: >
+      be verb optional_the of_relation_instance
+  
+passive_relation:
+  - name: passive_relation_existence
+    syntax:
+      be verb "by" optional_the type instance
+  - name: passive_of_relation_instance
+    syntax:
+      be verb "by" optional_the of_relation_instance
+  
+operation:
+  - name: active_quantified_relation
+    operators:
+      at_least: ">="
+      at_most: "<="
+      more_than: ">"
+      less_than: "<"
+      exactly: "="
+    syntax:
+      verb active_quantified_relation_operator positive_number type
+  - name: passive_quantified_relation
+    operators:
+      at_least: ">="
+      at_most: "<="
+      more_than: ">"
+      less_than: "<"
+      exactly: "="
+    syntax:
+      be verb "by" passive_quantified_relation_operator positive_number type
