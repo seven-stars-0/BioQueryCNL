@@ -19,36 +19,32 @@ instance: string
 verb: string
 noun: string
 positive_number: number
-of_relation: noun "of" type
-of_relation_instance: of_relation optional_the instance
-and_connector: and | and that
-or_connector: or | or that
-optional_the: the | 
-be: is | are
-do: do | does
-query: yes_no "]" | wh "]"
+!question_mark: "?."
+no_instance: noun "of the" type
+with_instance: noun "of" "the" type instance
+of_relation: no_instance | with_instance
+query: yes_no question_mark | wh question_mark
 yes_no: is_are | do_does
 wh: what | which
-is_are: be type instance verb
-do_does: do type instance or_relation
-what_type: "What" be type instance "that" or_relation
-what_of_relation: "What" be of_relation "that" or_relation
-what_of_relation_instance: "What" be of_relation_instance "that" or_relation
-what: what_type | what_of_relation | what_of_relation_instance
+is_are: ("Is" | "Are") type instance verb
+do_does: ("Do" | "Does") type instance or_relation
+what_type: "What" ("is" | "are") "the" type "that" or_relation
+what_of_relation: "What" ("is" | "are") "the" of_relation "that" or_relation
+what: what_type | what_of_relation
 which: "Which" type or_relation
 or_relation: and_relation
-           | or_relation or_connector or_relation -> or_relation_concat
+           | or_relation "or that" or_relation -> or_relation_concat
 and_relation: predicate_relation
-            | and_relation and_connector and_relation -> and_relation_concat
+            | and_relation "and that" and_relation -> and_relation_concat
 predicate_relation: active_relation | passive_relation | active_quantified_relation | passive_quantified_relation
-active_relation_existence: verb optional_the type instance
-active_unary_relation: be verb
-active_of_relation_instance: be verb optional_the of_relation_instance
-active_relation: active_relation_existence | active_unary_relation | active_of_relation_instance
-passive_relation_existence: be verb "by" optional_the type instance
-passive_of_relation_instance: be verb "by" optional_the of_relation_instance
-passive_relation: passive_relation_existence | passive_of_relation_instance
-!active_quantified_relation_operator: "at_least" | "at_most" | "more_than" | "less_than" | "exactly"
+active_relation_existence: verb "the" type instance
+active_unary_relation: ("Is" | "Are") verb
+active_of_relation: ("Is" | "Are") verb "the" of_relation
+active_relation: active_relation_existence | active_unary_relation | active_of_relation
+passive_relation_existence: ("Is" | "Are") verb "by the" type instance
+passive_of_relation: ("Is" | "Are") verb "by the" of_relation
+passive_relation: passive_relation_existence | passive_of_relation
+!active_quantified_relation_operator: "at least" | "at most" | "more than" | "less than" | "exactly"
 active_quantified_relation: verb active_quantified_relation_operator positive_number type
-!passive_quantified_relation_operator: "at_least" | "at_most" | "more_than" | "less_than" | "exactly"
-passive_quantified_relation: be verb "by" passive_quantified_relation_operator positive_number type
+!passive_quantified_relation_operator: "at least" | "at most" | "more than" | "less than" | "exactly"
+passive_quantified_relation: ("is" | "are") verb "by" passive_quantified_relation_operator positive_number type

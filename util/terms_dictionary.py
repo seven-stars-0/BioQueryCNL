@@ -6,6 +6,7 @@ class TermsDictionary:
     def __new__(cls):
         if cls._instance is None:
             cls._instance = super().__new__(cls)
+            cls._instance._initialized = False
         return cls._instance
     
     def __init__(self):
@@ -13,15 +14,21 @@ class TermsDictionary:
             self.type_argument = {
                 "disease" : "DIS",
                 "drug" : "DRG",
-                "symptoms" : "SYM",
-                "synonyms" : "SYN",
+                "symptom" : "SYM",
+                "synonym" : "SYN",
                 "gene" : "GN",
                 "side-effect" : "SE"
             }
 
             self.type_counter = {}
+            self._initialized = True
 
+    def stringToType(self, type):
+        # Normalizza in forma singolare
+        if type.endswith("s"):
+            type = type[:-1]
 
+        return self.type_argument[type]
 
     def reset_type_counter(self):
         self.type_counter = {}

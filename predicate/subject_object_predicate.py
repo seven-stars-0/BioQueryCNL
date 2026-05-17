@@ -13,3 +13,5 @@ class SubjectObjectPredicate(Predicate):
         
         # TODO: SERVE ANCHE RICONOSCERE IL CASO PARTICOLARE treats_disease, mannaggia al cazzo
         return f"{rule_subject.type}_{rule_object.type}({rule_subject.argument()}, {rule_object.argument()})"    
+
+    

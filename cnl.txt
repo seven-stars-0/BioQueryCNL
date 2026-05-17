@@ -1,0 +1,1 @@
+Which genes are targeted by at least 2 drugs and that are related by at most 3 diseases?

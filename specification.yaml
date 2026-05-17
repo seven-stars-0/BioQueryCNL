@@ -23,45 +23,27 @@ positive_number:
   syntax:
     - number
 
+# Per aggirare problemi
+question_mark:
+  syntax:
+    - '"?"'
+
 of_relation:
-  syntax:
-    - noun "of" type
+  - name: no_instance
+    syntax: >
+      noun "of the" type
 
-of_relation_instance:
-  syntax:
-    - of_relation optional_the instance
-
-# Terminali utili
-and_connector:
-  syntax:
-    - "and"
-    - "and that"
-
-or_connector:
-  syntax:
-    - "or"
-    - "or that"
-
-optional_the:
-  syntax:
-    - "the"
-    - ""
-
-be:
-  syntax:
-    - "is"
-    - "are"
-
-do:
-  syntax:
-    - "do"
-    - "does"
+  - name: with_instance
+    syntax: >
+      noun "of" "the" type instance
 
 # Struttura query
 query:
   syntax:
-    - yes_no "?"
-    - wh "?"
+    - >
+      yes_no question_mark
+    - >
+      wh question_mark
 
 yes_no:
   syntax:
@@ -74,23 +56,20 @@ wh:
     - which
 
 is_are:
-  syntax:
-    - be type instance verb
+  syntax: >
+    ("Is" | "Are") type instance verb
 
 do_does:
   syntax:
-    - do type instance or_relation
+    - ("Do" | "Does") type instance or_relation
   
 what:
   - name: what_type
     syntax: >
-      "What" be type instance "that" or_relation
+      "What" ("is" | "are") "the" type "that" or_relation
   - name: what_of_relation
     syntax: >
-      "What" be of_relation "that" or_relation
-  - name: what_of_relation_instance
-    syntax: >
-      "What" be of_relation_instance "that" or_relation
+      "What" ("is" | "are") "the" of_relation "that" or_relation
 
 which:
   syntax: >
@@ -98,11 +77,11 @@ which:
 
 or_relation:
   syntax: and_relation
-  concat: or_connector
+  concat: '"or [that]"'
 
 and_relation:
   syntax: predicate_relation
-  concat: and_connector
+  concat: '"and [that]"'
 
 predicate_relation:
   syntax:
@@ -114,21 +93,21 @@ predicate_relation:
 active_relation:
   - name: active_relation_existence
     syntax: >
-      verb optional_the type instance
+      verb "the" type instance
   - name: active_unary_relation
     syntax: >
-      be verb
-  - name: active_of_relation_instance
+      ("Is" | "Are") verb
+  - name: active_of_relation
     syntax: >
-      be verb optional_the of_relation_instance
+      ("Is" | "Are") verb "the" of_relation
   
 passive_relation:
   - name: passive_relation_existence
     syntax:
-      be verb "by" optional_the type instance
-  - name: passive_of_relation_instance
+      ("Is" | "Are") verb "by the" type instance
+  - name: passive_of_relation
     syntax:
-      be verb "by" optional_the of_relation_instance
+      ("Is" | "Are") verb "by the" of_relation
   
 operation:
   - name: active_quantified_relation
@@ -148,4 +127,4 @@ operation:
       less_than: "<"
       exactly: "="
     syntax:
-      be verb "by" passive_quantified_relation_operator positive_number type
+      ("is" | "are") verb "by" passive_quantified_relation_operator positive_number type
