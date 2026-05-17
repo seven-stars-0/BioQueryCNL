@@ -47,4 +47,4 @@ passive_relation: passive_relation_existence | passive_of_relation
 !active_quantified_relation_operator: "at least" | "at most" | "more than" | "less than" | "exactly"
 active_quantified_relation: verb active_quantified_relation_operator positive_number type
 !passive_quantified_relation_operator: "at least" | "at most" | "more than" | "less than" | "exactly"
-passive_quantified_relation: ("is" | "are") verb "by" passive_quantified_relation_operator positive_number type
+passive_quantified_relation: ("is" | "are") verb ("by" | "to") passive_quantified_relation_operator positive_number type

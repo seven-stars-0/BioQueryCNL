@@ -37,12 +37,14 @@ of_relation:
       "the" noun "of" "the" entity
 
 # Struttura query
+# Il . finale è necessario perché CNLWizard aggiunge un . alla fine dell'input, quindi
+# non è richiesto metterlo in input
 query:
   syntax:
     - >
-      yes_no "?"
+      yes_no "?."
     - >
-      wh "?"
+      wh "?."
 
 yes_no:
   syntax:
@@ -124,4 +126,4 @@ operation:
       less than: "<"
       exactly: "="
     syntax:
-      ("is" | "are") verb "by" passive_quantified_relation_operator positive_number type
+      ("is" | "are") verb ("by" | "to") passive_quantified_relation_operator positive_number type

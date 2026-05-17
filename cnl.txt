@@ -1,1 +1,1 @@
-Which genes are targeted by at least 2 drugs and are related to at most 3 diseases?
+Which drugs alleviate at least 1 symptom of the disease Asthma or target at most 2 diseases?

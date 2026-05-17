@@ -13,7 +13,9 @@ class QuantifiedPredicate(Predicate):
         rule_subject = subject if self.active else self.object
         rule_object = self.object if self.active else subject
 
-        asp_subObjPredicate = SubjectObjectPredicate(rule_object, self.active).asp_predicate(rule_subject)
+        # Il not serve perché in SubObjPred viene fatta nuovamente un inversione tra rule_obj e rule_sub, portando
+        # a predicati passivi che dovrebbero essere attivi, e viceversa
+        asp_subObjPredicate = SubjectObjectPredicate(rule_object, not self.active).asp_predicate(rule_subject)
 
         # Regole del tipo #count {SUB : subType_objType(SUB, OBJ)} >= 2
         # dove il soggetto del SubObjPredicate cambia in base ad active
