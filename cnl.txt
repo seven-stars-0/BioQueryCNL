@@ -1,1 +1,1 @@
-Which genes are targeted by at least 2 drugs and that are related by at most 3 diseases?
+What are the symptoms of the diseases that are related to the gene ADRB1 or that are treated by the drug Epinephrine?

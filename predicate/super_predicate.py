@@ -5,9 +5,8 @@ class PredicateComposite(Predicate):
     def __init__(self):
         self.predicates = []
 
-    def addPredicate(self, predicate : Predicate):
+    def add(self, predicate : Predicate):
         self.predicates.append(predicate)
-        return self
 
     def asp_predicate(self, subject : Entity):
         asp_predicates = []

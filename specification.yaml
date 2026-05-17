@@ -11,6 +11,10 @@ instance:
   syntax:
     - string
 
+entity:
+  syntax:
+    - type instance
+
 verb:
   syntax:
     - string
@@ -23,27 +27,22 @@ positive_number:
   syntax:
     - number
 
-# Per aggirare problemi
-question_mark:
-  syntax:
-    - '"?"'
-
 of_relation:
   - name: no_instance
     syntax: >
-      noun "of the" type
+      "the" noun "of the" type
 
   - name: with_instance
     syntax: >
-      noun "of" "the" type instance
+      "the" noun "of" "the" entity
 
 # Struttura query
 query:
   syntax:
     - >
-      yes_no question_mark
+      yes_no "?"
     - >
-      wh question_mark
+      wh "?"
 
 yes_no:
   syntax:
@@ -57,11 +56,11 @@ wh:
 
 is_are:
   syntax: >
-    ("Is" | "Are") type instance verb
+    ("Is" | "Are") entity verb
 
 do_does:
   syntax:
-    - ("Do" | "Does") type instance or_relation
+    - ("Do" | "Does") entity or_relation
   
 what:
   - name: what_type
@@ -69,7 +68,7 @@ what:
       "What" ("is" | "are") "the" type "that" or_relation
   - name: what_of_relation
     syntax: >
-      "What" ("is" | "are") "the" of_relation "that" or_relation
+      "What" ("is" | "are") of_relation "that" or_relation
 
 which:
   syntax: >
@@ -77,11 +76,11 @@ which:
 
 or_relation:
   syntax: and_relation
-  concat: '"or [that]"'
+  concat: ("or" | "or that")
 
 and_relation:
   syntax: predicate_relation
-  concat: '"and [that]"'
+  concat: ("and" | "and that")
 
 predicate_relation:
   syntax:
@@ -93,38 +92,36 @@ predicate_relation:
 active_relation:
   - name: active_relation_existence
     syntax: >
-      verb "the" type instance
+      verb "the" entity
   - name: active_unary_relation
     syntax: >
-      ("Is" | "Are") verb
+      ("is" | "are") verb
   - name: active_of_relation
     syntax: >
-      ("Is" | "Are") verb "the" of_relation
+      ("is" | "are") verb of_relation
   
 passive_relation:
   - name: passive_relation_existence
-    syntax:
-      ("Is" | "Are") verb "by the" type instance
+    syntax: '("is" | "are") verb ("by" | "to") "the" entity'
   - name: passive_of_relation
-    syntax:
-      ("Is" | "Are") verb "by the" of_relation
+    syntax: '("is" | "are") verb ("by" | "to") of_relation'
   
 operation:
   - name: active_quantified_relation
     operators:
-      at_least: ">="
-      at_most: "<="
-      more_than: ">"
-      less_than: "<"
+      at least: ">="
+      at most: "<="
+      more than: ">"
+      less than: "<"
       exactly: "="
     syntax:
       verb active_quantified_relation_operator positive_number type
   - name: passive_quantified_relation
     operators:
-      at_least: ">="
-      at_most: "<="
-      more_than: ">"
-      less_than: "<"
+      at least: ">="
+      at most: "<="
+      more than: ">"
+      less than: "<"
       exactly: "="
     syntax:
       ("is" | "are") verb "by" passive_quantified_relation_operator positive_number type

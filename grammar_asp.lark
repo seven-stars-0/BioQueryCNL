@@ -16,33 +16,33 @@ start: query
 //  ----- Defined grammar below
 type: string
 instance: string
+entity: type instance
 verb: string
 noun: string
 positive_number: number
-!question_mark: "?."
-no_instance: noun "of the" type
-with_instance: noun "of" "the" type instance
+no_instance: "the" noun "of the" type
+with_instance: "the" noun "of" "the" entity
 of_relation: no_instance | with_instance
-query: yes_no question_mark | wh question_mark
+query: yes_no "?." | wh "?."
 yes_no: is_are | do_does
 wh: what | which
-is_are: ("Is" | "Are") type instance verb
-do_does: ("Do" | "Does") type instance or_relation
+is_are: ("Is" | "Are") entity verb
+do_does: ("Do" | "Does") entity or_relation
 what_type: "What" ("is" | "are") "the" type "that" or_relation
-what_of_relation: "What" ("is" | "are") "the" of_relation "that" or_relation
+what_of_relation: "What" ("is" | "are") of_relation "that" or_relation
 what: what_type | what_of_relation
 which: "Which" type or_relation
 or_relation: and_relation
-           | or_relation "or that" or_relation -> or_relation_concat
+           | or_relation ("or" | "or that") or_relation -> or_relation_concat
 and_relation: predicate_relation
-            | and_relation "and that" and_relation -> and_relation_concat
+            | and_relation ("and" | "and that") and_relation -> and_relation_concat
 predicate_relation: active_relation | passive_relation | active_quantified_relation | passive_quantified_relation
-active_relation_existence: verb "the" type instance
-active_unary_relation: ("Is" | "Are") verb
-active_of_relation: ("Is" | "Are") verb "the" of_relation
+active_relation_existence: verb "the" entity
+active_unary_relation: ("is" | "are") verb
+active_of_relation: ("is" | "are") verb of_relation
 active_relation: active_relation_existence | active_unary_relation | active_of_relation
-passive_relation_existence: ("Is" | "Are") verb "by the" type instance
-passive_of_relation: ("Is" | "Are") verb "by the" of_relation
+passive_relation_existence: ("is" | "are") verb ("by" | "to") "the" entity
+passive_of_relation: ("is" | "are") verb ("by" | "to") of_relation
 passive_relation: passive_relation_existence | passive_of_relation
 !active_quantified_relation_operator: "at least" | "at most" | "more than" | "less than" | "exactly"
 active_quantified_relation: verb active_quantified_relation_operator positive_number type
