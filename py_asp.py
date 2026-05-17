@@ -170,28 +170,11 @@ def active_relation(predicate : Predicate):
 def passive_relation_existence(verb, object):
     return SubjectObjectPredicate(object, False)
 
-# active_of_relation e passive_of_relation sono identiche, tranne che per la forma attiva o passiva
-def of_relation_body_predicate(of_relation : OfRelaltion, active : bool):
-    noun = of_relation.noun
-    object = of_relation.object
-
-    nounSubPredicate = SubjectObjectPredicate(noun, active)
-
-    objNounPredicate = PreconfiguredSubjectObjectPredicate(noun, True)
-    objNounPredicate.asp_predicate(object) # Rendiamo object il soggetto preconfigurato del predicato
-
-    # Raggruppiamo i due predicati nel Composite
-    res = PredicateComposite()
-    res.add(nounSubPredicate)
-    res.add(objNounPredicate)
-
-    return res
-
-def active_of_relation(verb, of_relation):
-    return of_relation_body_predicate(of_relation, True)
+def active_of_relation(verb, of_relation : OfRelaltion):
+    return of_relation.body_predicate(True)
 
 def passive_of_relation(verb, of_relation : OfRelaltion):
-    return of_relation_body_predicate(of_relation, False)
+    return of_relation.body_predicate(False)
 
 def passive_relation(predicate : Predicate):
     return predicate
@@ -206,8 +189,13 @@ def quantified_relation_operator(*args):
 def active_quantified_relation_operator(*args):
     return quantified_relation_operator(*args)
 
-
 def passive_quantified_relation_operator(*args):
+    return quantified_relation_operator(*args)
+
+def active_quantified_of_relation_operator(*args):
+    return quantified_relation_operator(*args)
+
+def passive_quantified_of_relation_operator(*args):
     return quantified_relation_operator(*args)
 
 def active_quantified_relation(*args):
@@ -229,3 +217,22 @@ def passive_quantified_relation(*args):
     object = Entity(obj_type)
 
     return QuantifiedPredicate(object, operator, positive_number, False)
+
+def active_quantified_of_relation(*args):
+    verb = args[0]
+    operator = args[1]
+    positive_number = args[2]
+    of_relation = args[3]
+
+    return QuantifiedPredicate(of_relation, operator, positive_number, True)
+
+
+def passive_quantified_of_relation(*args):
+    verb = args[0]
+    operator = args[1]
+    positive_number = args[2]
+    of_relation = args[3]
+
+    return QuantifiedPredicate(of_relation, operator, positive_number, False)
+
+

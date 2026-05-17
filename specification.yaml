@@ -30,11 +30,11 @@ positive_number:
 of_relation:
   - name: no_instance
     syntax: >
-      "the" noun "of the" type
+      noun "of the" type
 
   - name: with_instance
     syntax: >
-      "the" noun "of" "the" entity
+      noun "of the" entity
 
 # Struttura query
 # Il . finale è necessario perché CNLWizard aggiunge un . alla fine dell'input, quindi
@@ -70,7 +70,7 @@ what:
       "What" ("is" | "are") "the" type "that" or_relation
   - name: what_of_relation
     syntax: >
-      "What" ("is" | "are") of_relation "that" or_relation
+      "What" ("is" | "are") "the" of_relation "that" or_relation
 
 which:
   syntax: >
@@ -86,6 +86,8 @@ and_relation:
 
 predicate_relation:
   syntax:
+    - active_quantified_of_relation
+    - passive_quantified_of_relation
     - active_relation
     - passive_relation
     - active_quantified_relation
@@ -94,21 +96,39 @@ predicate_relation:
 active_relation:
   - name: active_relation_existence
     syntax: >
-      verb "the" entity
+      verb "with"? "the" entity
   - name: active_unary_relation
     syntax: >
       ("is" | "are") verb
   - name: active_of_relation
     syntax: >
-      ("is" | "are") verb of_relation
+      ("is" | "are") verb "the" of_relation
   
 passive_relation:
   - name: passive_relation_existence
     syntax: '("is" | "are") verb ("by" | "to") "the" entity'
   - name: passive_of_relation
-    syntax: '("is" | "are") verb ("by" | "to") of_relation'
+    syntax: '("is" | "are") verb ("by" | "to") "the" of_relation'
   
 operation:
+  - name: active_quantified_of_relation
+    operators:
+      at least: ">="
+      at most: "<="
+      more than: ">"
+      less than: "<"
+      exactly: "="
+    syntax:
+      verb active_quantified_relation_operator positive_number of_relation
+  - name: passive_quantified_of_relation
+    operators:
+      at least: ">="
+      at most: "<="
+      more than: ">"
+      less than: "<"
+      exactly: "="
+    syntax:
+      ("is" | "are") verb ("by" | "to") passive_quantified_relation_operator positive_number of_relation
   - name: active_quantified_relation
     operators:
       at least: ">="
