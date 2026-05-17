@@ -27,7 +27,7 @@ class Rule:
             if isinstance(asp_pred, list):
                 asp_predicates.extend(asp_pred)
             else:
-                asp_predicates.append(asp_pred)
+                asp_predicates.append(asp_pred) 
 
         asp_body = ", ".join(asp_predicates) + "."
 

@@ -3,13 +3,13 @@ from CNLWizard.cnl_wizard_compiler import CnlWizardCompiler
 from util.entity import Entity
 from util.rule import Rule
 from util.terms_dictionary import TermsDictionary
-from util.of_relation_predicate import OfRelaltion
+from util.of_relation import OfRelaltion
 
 from predicate.predicate import Predicate
 from predicate.unary_predicate import UnaryPredicate
 from predicate.subject_object_predicate import SubjectObjectPredicate
 from predicate.preconfigured_sop import PreconfiguredSubjectObjectPredicate
-from predicate.super_predicate import PredicateComposite
+from predicate.predicate_composite import PredicateComposite
 from predicate.quantified_predicate import QuantifiedPredicate
 
 
@@ -19,6 +19,12 @@ def start(asp_rules : list[str]):
 def type(string):
     return string
 
+def one_word_type(string):
+    return string
+
+# Per riconoscere parole come side-effects
+def two_words_type(str1, str2):
+    return str1 + "-" + str2
 
 def instance(string):
     return string
@@ -26,30 +32,27 @@ def instance(string):
 def entity(type, instance):
     return Entity(type, instance)
 
-
 def verb(string):
     return string
-
-def noun(type):
-    return Entity(type)
-
 
 def positive_number(number):
     return number
 
 # OfRelation
-def no_instance(noun, type):
-    object = Entity(type)
+def no_instance(nounType, objType):
+    noun = Entity(nounType)
+    object = Entity(objType)
 
     return OfRelaltion(noun, object)
 
 # OfRelationInstance
-def with_instance(noun, entity):
-    return OfRelaltion(noun, entity)
+def with_instance(nounType, object):
+    noun = Entity(nounType)
+
+    return OfRelaltion(noun, object)
 
 def of_relation(res : OfRelaltion):
     return res
-
 
 def query(asp_rules : list[str]):
     return asp_rules
@@ -89,9 +92,7 @@ def what_of_relation(of_relation : OfRelaltion, or_relation_rules : list[Rule]):
     querySubject = of_relation.noun  # Cosa vogliamo estrarre
     ruleSubject = of_relation.object # Il soggetto della query che ci permette di estrarlo
 
-    asp_head = f"what_be_{querySubject.type}({ querySubject.argument() })"
-
-    print(f"-----------------------------------------------------{or_relation_rules}")
+    asp_head = f"what_be_{querySubject.type_plural()}({ querySubject.argument() })"
 
     asp_rules = []
 
@@ -120,13 +121,13 @@ def what_type(type, or_relation_rules : list[Rule]):
     subject = Entity(type)
 
     # Aggiungiamo la s per scrivere in forma plurale
-    asp_head = f"what_be_{subject.type}s({subject.argument()})"
+    asp_head = f"what_be_{subject.type_plural()}({subject.argument()})"
 
     return type_query(subject, asp_head, or_relation_rules)
 
 def which(type, or_relation_rules : list[Rule]):
     subject = Entity(type)
-    asp_head = f"which_{subject.type}s({subject.argument()})"
+    asp_head = f"which_{subject.type_plural()}({subject.argument()})"
 
     return type_query(subject, asp_head, or_relation_rules)
 

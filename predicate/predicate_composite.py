@@ -12,7 +12,13 @@ class PredicateComposite(Predicate):
         asp_predicates = []
 
         for predicate in self.predicates:
-            asp_predicates.append(predicate.asp_predicate(subject))
+            asp_pred = predicate.asp_predicate(subject)
+
+            # Strutture nidificate di PredicateComposite devono restituire comunque una lista di stringhe
+            if isinstance(asp_pred, list):
+                asp_predicates.extend(asp_pred)
+            else:
+                asp_predicates.append(asp_pred)
 
         return asp_predicates
 

@@ -1,6 +1,6 @@
 from util.entity import Entity
 
-from predicate.super_predicate import PredicateComposite
+from predicate.predicate_composite import PredicateComposite
 from predicate.subject_object_predicate import SubjectObjectPredicate
 from predicate.preconfigured_sop import PreconfiguredSubjectObjectPredicate
 

@@ -1,6 +1,6 @@
 from predicate.predicate import Predicate
 from predicate.subject_object_predicate import SubjectObjectPredicate
-from util.of_relation_predicate import OfRelaltion
+from util.of_relation import OfRelaltion
 from util.entity import Entity
 
 class QuantifiedPredicate(Predicate):

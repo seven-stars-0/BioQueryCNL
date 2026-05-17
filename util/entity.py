@@ -15,3 +15,6 @@ class Entity:
             self.argument_cache = TermsDictionary().type_to_argument(self.type)
        
         return self.argument_cache
+    
+    def type_plural(self):
+        return self.type + "s"

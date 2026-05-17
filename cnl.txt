@@ -1,1 +1,1 @@
-Which drugs alleviate at least 1 symptom of the disease Asthma or target at most 2 diseases?
+What are the symptoms of the diseases that are related to the gene ADRB1 or that are treated by the drug Epinephrine?

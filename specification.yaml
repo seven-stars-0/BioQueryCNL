@@ -4,8 +4,10 @@ start:
 
 # Valori da estrarre
 type:
-  syntax:
-    - string
+  - name: one_word_type
+    syntax: string
+  - name: two_words_type
+    syntax: string "-" string
   
 instance:
   syntax:
@@ -19,10 +21,6 @@ verb:
   syntax:
     - string
 
-noun:
-  syntax:
-    - string
-
 positive_number:
   syntax:
     - number
@@ -30,11 +28,11 @@ positive_number:
 of_relation:
   - name: no_instance
     syntax: >
-      noun "of the" type
+      type "of the" type
 
   - name: with_instance
     syntax: >
-      noun "of the" entity
+      type "of the" entity
 
 # Struttura query
 # Il . finale è necessario perché CNLWizard aggiunge un . alla fine dell'input, quindi
@@ -65,12 +63,12 @@ do_does:
     - ("Do" | "Does") entity or_relation
   
 what:
-  - name: what_type
-    syntax: >
-      "What" ("is" | "are") "the" type "that" or_relation
   - name: what_of_relation
     syntax: >
       "What" ("is" | "are") "the" of_relation "that" or_relation
+  - name: what_type
+    syntax: >
+      "What" ("is" | "are") "the" type "that" or_relation
 
 which:
   syntax: >
@@ -94,15 +92,15 @@ predicate_relation:
     - passive_quantified_relation
 
 active_relation:
+  - name: active_of_relation
+    syntax: >
+      verb "the" of_relation
   - name: active_relation_existence
     syntax: >
       verb "with"? "the" entity
   - name: active_unary_relation
     syntax: >
       ("is" | "are") verb
-  - name: active_of_relation
-    syntax: >
-      ("is" | "are") verb "the" of_relation
   
 passive_relation:
   - name: passive_relation_existence
