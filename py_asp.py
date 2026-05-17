@@ -116,13 +116,15 @@ def type_query(subject : Entity, asp_head, rules : list[Rule]):
 
 def what_type(type, or_relation_rules : list[Rule]):
     subject = Entity(type)
-    asp_head = f"what_be_{subject.type}({subject.argument()})"
+
+    # Aggiungiamo la s per scrivere in forma plurale
+    asp_head = f"what_be_{subject.type}s({subject.argument()})"
 
     return type_query(subject, asp_head, or_relation_rules)
 
 def which(type, or_relation_rules : list[Rule]):
     subject = Entity(type)
-    asp_head = f"which_{subject.type}({subject.argument()})"
+    asp_head = f"which_{subject.type}s({subject.argument()})"
 
     return type_query(subject, asp_head, or_relation_rules)
 

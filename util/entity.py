@@ -2,7 +2,8 @@ from util.terms_dictionary import TermsDictionary
 
 class Entity:
     def __init__(self, type, instance = None):
-        self.type = TermsDictionary().stringToType(type)
+        # Normalizza in forma singolare
+        self.type = type[:-1] if type.endswith("s") else type
         self.argument_cache = f"\"{instance}\"" if instance != None else None
 
     # Per gestire in automatico il termine da usare come argomenti dei predicati
@@ -11,6 +12,6 @@ class Entity:
     def argument(self):
         if self.argument_cache == None:
             # Risultati del tipo DRG1, SYN4...
-            self.argument_cache = self.type + f"{TermsDictionary().type_count(self.type)}"
+            self.argument_cache = TermsDictionary().type_to_argument(self.type)
        
         return self.argument_cache

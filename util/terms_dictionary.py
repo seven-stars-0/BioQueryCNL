@@ -20,25 +20,20 @@ class TermsDictionary:
                 "side-effect" : "SE"
             }
 
+            # Dizionario che conserva il numero di istanze diverse dello stesso tipo in una regola
             self.type_counter = {}
             self._initialized = True
-
-    def stringToType(self, type):
-        # Normalizza in forma singolare
-        if type.endswith("s"):
-            type = type[:-1]
-
-        return self.type_argument[type]
 
     def reset_type_counter(self):
         self.type_counter = {}
 
     # Serve per gestire istanze diverse dello stesso tipo nella stessa regola
-    # come DRG1, DRG2 dove non necessariamente DRG1 == DRG2
-    def type_count(self, type):
+    # Restituisce valori come DRG1, DRG2 ecc. in base a quante volte un tipo viene usato nel corpo di
+    # una regola, per differenziare le istanze. 
+    def type_to_argument(self, type):
         if type not in self.type_counter:
             self.type_counter[type] = 1
         else:
             self.type_counter[type] += 1
         
-        return self.type_counter[type]
+        return f"{self.type_argument[type]}{self.type_counter[type]}"
