@@ -1,1 +1,1 @@
-What are the genes that are targeted by the drug Epinephrine and are related to the disease Asthma?
+Which genes are targeted by at least 2 drugs and are related to at most 3 diseases?

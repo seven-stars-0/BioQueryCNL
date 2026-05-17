@@ -30,7 +30,7 @@ def entity(type, instance):
 def verb(string):
     return string
 
-def noun(string):
+def noun(type):
     return Entity(type)
 
 
@@ -86,10 +86,12 @@ def what(asp_rules : list[str]):
 # dove DRG1 viene usata come soggetto per i restanti predicati
 # Da qui la distinzione tra querySubject (cosa stiamo chiedendo) e ruleSubject (chi ci permette di trovarlo)
 def what_of_relation(of_relation : OfRelaltion, or_relation_rules : list[Rule]):
-    querySubject = Entity(of_relation.noun) # Cosa vogliamo estrarre
+    querySubject = of_relation.noun  # Cosa vogliamo estrarre
     ruleSubject = of_relation.object # Il soggetto della query che ci permette di estrarlo
 
     asp_head = f"what_be_{querySubject.type}({ querySubject.argument() })"
+
+    print(f"-----------------------------------------------------{or_relation_rules}")
 
     asp_rules = []
 
@@ -138,7 +140,7 @@ def or_relation_concat(*args):
     rules = []
 
     for arg in args:
-        rules.append(Rule(arg))
+        rules.extend(arg)
 
     return rules
 
@@ -147,13 +149,13 @@ def and_relation(predicate : Predicate):
     return predicate
 
 # Raggruppa tutti i Predicate che la compongono in un PredicateComposite
-def and_relation_concat(*args): 
+def and_relation_concat(*args):
     res = PredicateComposite()
     for pred in args:
         res.add(pred)
     return res
 
-def predicate_relation(predicate : Predicate):
+def predicate_relation(predicate : Predicate): 
     return predicate
 
 def active_relation_existence(verb, object):

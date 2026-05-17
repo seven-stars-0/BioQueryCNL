@@ -14,6 +14,7 @@ class Rule:
     def insert_predicate(self, predicate : Predicate):
         self.body.insert(0, predicate)
 
+
     # Ogni regola è indipendente dalle altre, quindi usa il proprio sistema di indici
     def asp_rule(self, asp_head : str, subject : Entity):
         asp_predicates = []
