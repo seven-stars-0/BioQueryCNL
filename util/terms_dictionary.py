@@ -20,6 +20,26 @@ class TermsDictionary:
                 "side-effect" : "SE"
             }
 
+            # Eccezioni lessicali: verbi che nel dataset di riferimento generano
+            # un nome di predicato basato sul verbo anziche' sui tipi (es. "treat"
+            # tra un drug e una disease produce treats_disease, non drug_disease).
+            # Ricavate dagli esempi forniti dagli autori.
+            self.verb_exceptions = {
+                "treat": "treats_disease",
+                "treated": "treats_disease",
+            }
+
+            # Verbi simmetrici che, pur essendo grammaticalmente attivi, nel dataset
+            # di riferimento collocano l'istanza specifica come primo argomento
+            # (es. "react with"). Ricavati dagli esempi forniti dagli autori.
+            self.symmetric_verbs = {"react"}
+
+            # Ordine canonico di alcune coppie di tipi: l'ontologia di riferimento
+            # nomina certe relazioni con un ordine fisso dei tipi, indipendente dal
+            # ruolo sintattico (es. tra disease e gene il predicato e' sempre
+            # disease_gene). Coppie ricavate dagli esempi forniti dagli autori.
+            self.canonical_order = [("disease", "gene")]
+
             # Dizionario che conserva il numero di istanze diverse dello stesso tipo in una regola
             self.type_counter = {}
             self._initialized = True

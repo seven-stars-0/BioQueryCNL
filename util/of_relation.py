@@ -13,8 +13,8 @@ class OfRelaltion:
 
     # Converte se stessa nel PredicateComposite che rappresenta la sua traduzione in asp quando si trova
     # nel corpo di una regola
-    def body_predicate(self, active : bool):
-        nounSubPredicate = SubjectObjectPredicate(self.noun, active)
+    def body_predicate(self, active : bool, verb : str = None):
+        nounSubPredicate = SubjectObjectPredicate(self.noun, active, verb)
 
         objNounPredicate = PreconfiguredSubjectObjectPredicate(self.noun, True)
         objNounPredicate.asp_predicate(self.object) # Rendiamo object il soggetto preconfigurato del predicato

@@ -160,7 +160,7 @@ def predicate_relation(predicate : Predicate):
     return predicate
 
 def active_relation_existence(verb, object):
-    return SubjectObjectPredicate(object, True)
+    return SubjectObjectPredicate(object, True, verb)
 
 def active_unary_relation(verb):
     return UnaryPredicate(verb)
@@ -169,13 +169,13 @@ def active_relation(predicate : Predicate):
     return predicate
 
 def passive_relation_existence(verb, object):
-    return SubjectObjectPredicate(object, False)
+    return SubjectObjectPredicate(object, False, verb)
 
 def active_of_relation(verb, of_relation : OfRelaltion):
-    return of_relation.body_predicate(True)
+    return of_relation.body_predicate(True, verb)
 
 def passive_of_relation(verb, of_relation : OfRelaltion):
-    return of_relation.body_predicate(False)
+    return of_relation.body_predicate(False, verb)
 
 def passive_relation(predicate : Predicate):
     return predicate

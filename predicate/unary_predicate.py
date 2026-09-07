@@ -6,4 +6,4 @@ class UnaryPredicate(Predicate):
         self.verb = verb
 
     def asp_predicate(self, subject : Entity):
-        return f"{subject.type}_{self.verb}({subject.argument()})"
+        return f"{subject.predicate_type()}_{self.verb}({subject.argument()})"

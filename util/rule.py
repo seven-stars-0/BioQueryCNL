@@ -29,6 +29,6 @@ class Rule:
             else:
                 asp_predicates.append(asp_pred) 
 
-        asp_body = ", ".join(asp_predicates) + "."
+        asp_body = ", ".join(asp_predicates)
 
-        return asp_head + " :- " + asp_body
+        return asp_head + " :- " + asp_body + "."

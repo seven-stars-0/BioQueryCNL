@@ -18,3 +18,8 @@ class Entity:
     
     def type_plural(self):
         return self.type + "s"
+
+    # Nome del tipo per l'uso nei predicati ASP: rimuove i trattini,
+    # che non sono ammessi negli identificatori di predicato (es. side-effect -> sideeffect)
+    def predicate_type(self):
+        return self.type.replace("-", "")
